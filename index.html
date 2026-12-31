@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BazaarBoost: AI Business Growth Coach</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0b4f3c;--m:#f5a623}
+body{background:#f3f7f5}
+h1,h2,h3,.navbar-brand{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800}
+.navbar,.hero{background:var(--g);color:#fff}
+.awning{height:18px;background:radial-gradient(circle at 18px 0,var(--m) 18px,transparent 19px) 0 0/36px 18px}
+.btn-main{background:var(--m);border-color:var(--m);color:#222;font-weight:700}
+.btn-main:hover{background:#e09412;color:#000}
+.score{font-size:4.5rem;color:var(--g)}
+.tpl{white-space:pre-wrap;background:#e7f7df;border-radius:12px 12px 12px 2px;padding:12px}
+</style>
+</head>
+<body>
+<nav class="navbar"><div class="container"><a class="navbar-brand text-white fs-4" href="index.html">BazaarBoost</a><a class="btn btn-outline-light btn-sm" href="admin.html">Admin Panel</a></div></nav>
+<main id="seller">
+<header class="hero py-5"><div class="container">
+<h1 class="display-5 col-lg-9">The AI Coach Built for Pakistani Instagram &amp; WhatsApp COD Sellers</h1>
+<p class="lead col-lg-8">Take a 2-minute business diagnostic and get a Roman Urdu action plan you can run from your phone. No sign-up needed.</p>
+<div class="d-grid gap-2 d-md-flex">
+<button class="btn btn-main btn-lg" id="start">Start Free Business Audit</button>
+<button class="btn btn-outline-light" id="demo">Demo: Auto-Fill Sample Seller (Aura Threads)</button>
+</div></div></header>
+<div class="awning"></div>
+<div class="container py-4">
+<form id="form" class="card shadow-sm mx-auto" style="max-width:860px"><div class="card-body row g-3">
+<h2 class="h4">Seller audit</h2>
+<label class="col-12">Your store name<input id="sname" class="form-control" required pattern=".*\S.*"></label>
+<label class="col-md-6">Business category<select id="cat" class="form-select"><option>Apparel</option><option>Cosmetics</option><option>Jewelry</option><option>Food</option><option>Electronics</option><option>Other</option></select></label>
+<label class="col-md-6">Monthly orders<input id="orders" type="number" class="form-control" min="1" value="45" required></label>
+<label class="col-md-6">Average order value (PKR)<input id="aov" type="number" class="form-control" min="100" value="2500" required></label>
+<label class="col-md-6">Typical reply time to DMs/WhatsApp<select id="reply" class="form-select"><option value="5">&lt;5 min</option><option value="15">5–30 min</option><option value="60" selected>30–120 min</option><option value="240">2–6 hrs</option><option value="360">6+ hrs</option></select></label>
+<label class="col-md-6">Out of 10 DMs, how many buy? <b id="convL"></b><input id="conv" type="range" class="form-range" min="1" max="10" value="2"></label>
+<label class="col-md-6">Out of 10 parcels, how many return (RTO)? <b id="rtoL"></b><input id="rto" type="range" class="form-range" min="0" max="10" value="3"></label>
+<label class="col-md-6">Prepaid share (JazzCash/EasyPaisa/Bank) <b id="prepaidL"></b><input id="prepaid" type="range" class="form-range" min="0" max="100" value="10"></label>
+<label class="col-md-6">Days courier takes to transfer COD cash<select id="payout" class="form-select"><option value="2">1–3 days</option><option value="6" selected>4–7 days</option><option value="11">8–14 days</option><option value="16">15+ days</option></select></label>
+<label class="col-md-6">Reels/posts published per week<input id="posts" type="number" class="form-control" min="0" max="21" value="2" required></label>
+<label class="col-md-6">Uses Eid, 11.11 or wedding season promos?<select id="hooks" class="form-select"><option>Yes</option><option selected>No</option></select></label>
+<label class="col-md-6">Repeat buyer percentage<select id="repeat" class="form-select"><option value="8">&lt;10%</option><option value="18">10–25%</option><option value="33">26–40%</option><option value="45">40%+</option><option value="15u" selected>Not sure</option></select></label>
+<label class="col-md-6">Net profit margin after product, box &amp; courier<select id="margin" class="form-select"><option value="12">&lt;15%</option><option value="20">15–25%</option><option value="33">26–40%</option><option value="45">40%+</option><option value="20u" selected>Not sure</option></select></label>
+<div class="d-grid"><button class="btn btn-success btn-lg">Run my audit</button></div>
+</div></form>
+<div id="status" class="mx-auto mt-4" style="max-width:860px" aria-live="polite"></div>
+<section id="report" class="mx-auto mt-4" style="max-width:860px"></section>
+</div></main>
+
+<div class="modal fade" id="pro" tabindex="-1"><div class="modal-dialog"><form class="modal-content" id="proForm">
+<div class="modal-header"><h3 class="modal-title h5">BazaarBoost Pro, PKR 999/month</h3><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+<div class="modal-body">
+<p>Pay PKR 999, then enter your transaction ID for approval.</p>
+<div class="alert alert-secondary">JazzCash: <b>0300-0000000</b><br>EasyPaisa: <b>0300-0000000</b><br>Bank account no: <b>0000-0000000000</b><br>Account title: <b>BazaarBoost (Sample)</b><br><small>Sample details. Do not send money to them.</small></div>
+<label class="w-100 mb-2">Store name<input id="store" class="form-control" required pattern=".*\S.*"></label>
+<label class="w-100 mb-2">Payment method<select id="method" class="form-select"><option>JazzCash</option><option>EasyPaisa</option><option>Bank Transfer</option></select></label>
+<label class="w-100">Transaction ID (TID)<input id="tid" class="form-control" required pattern="\s*[A-Za-z0-9\-]{6,30}\s*" title="6–30 letters or numbers"></label>
+<div id="proMsg" class="mt-2"></div>
+</div>
+<div class="modal-footer"><button class="btn btn-success">Submit for approval</button></div>
+</form></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const mem={};
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??mem[k]??d}catch(e){return mem[k]??d}};
+const set=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const clamp=v=>Math.max(0,Math.min(100,v));
+const IDS=['cat','orders','aov','reply','conv','rto','prepaid','payout','posts','hooks','repeat','margin'];
+const NAMES=['Speed & Conversion','COD & Cash Health','Content & Reach','Retention & Margins'];
+const SEASONS={
+'Normal':['Assalam o Alaikum','is hafte repeat customers ke liye free delivery','Post one customer review with the price in the caption','Post 3 Reels from customer photos, voice notes and packing clips','Send a free-delivery broadcast to past buyers'],
+'Ramadan / Eid':['Ramadan Mubarak','Eid se pehle delivery ke liye early order par free delivery','Announce your last order date for Eid delivery','Post 3 Eid gifting Reels and offer ready bundles','Send sehri/iftar-time broadcasts and close orders before courier cut-off'],
+'11.11 Mega Sale':['11.11 Sale Mubarak','sirf 48 ghante ke liye bundle deal','Check stock and fix one 11.11 bundle price that protects margin','Tease the 11.11 bundle with daily countdown Stories','Run a 48-hour sale and confirm every COD order before dispatch'],
+'Winter Wedding Season':['Shadi season mubarak','wedding season bundle par special price','Pin a wedding-guest or gifting collection on your profile','Post 3 wedding-season styling or gifting Reels','Offer advance booking with a partial prepayment']};
+const PLAN=[
+['Save WhatsApp quick replies for price, delivery time and COD','Check DMs at 4 fixed times daily and reply within 15 minutes','Set up greeting and away messages plus a phone catalogue','Follow up every unanswered price inquiry after 3 hours'],
+['Confirm every COD order by WhatsApp reply or call before dispatch','Offer a small discount for JazzCash/EasyPaisa prepayment','Hold unconfirmed parcels and log each return reason in your phone notes','Ask high-risk or repeat-refusal buyers for an advance, and ask your courier for faster COD payout'],
+['Shoot 5 short product videos in one sitting','Schedule 5 posts this week with price and city delivery time','Post daily Stories with polls and customer questions','Repeat your 2 best Reel formats with new products'],
+['Calculate profit on your top 3 products, including box, courier and returns','Message 20 past buyers with a thank-you offer','Raise low-margin prices or bundle them with add-ons','Add a thank-you card with a repeat-order code to every parcel']];
+const CATS={Apparel:['suit','a size chart and fabric video'],Cosmetics:['skincare item','ingredient and expiry photos'],Jewelry:['jewelry set','a daylight close-up video'],Food:['food box','a delivery slot and freshness note'],Electronics:['gadget','an unboxing video and warranty terms'],Other:['product','a real product video']};
+
+function score(d){
+const t=+d.reply,rto=d.rto*10,rep=parseFloat(d.repeat),mar=parseFloat(d.margin);
+const p=[
+.55*clamp(100-(t-5)/3.55)+.45*Math.min(100,d.conv*10/35*100),
+.55*clamp(100-rto*2.5)+.25*Math.min(100,d.prepaid/50*100)+.20*Math.max(0,100-(d.payout-2)*7.5),
+.70*Math.min(100,d.posts/5*100)+.30*(d.hooks==='Yes'?100:40),
+.50*Math.min(100,rep/40*100)+.50*Math.min(100,mar/40*100)].map(clamp);
+const ns=[d.repeat,d.margin].filter(v=>String(v).endsWith('u')).length;
+return{in:d,cat:d.cat,p,score:Math.round(.3*p[0]+.3*p[1]+.2*p[2]+.2*p[3]),conf:Math.round((12-ns)/12*100),b:p.indexOf(Math.min(...p)),rto,loss:Math.round(d.orders*(rto/100)*350)};
+}
+
+let tpls=[],base=[],cur,shop='';
+function render(r){
+const season=get('bb_season','Normal'),s=SEASONS[season],plan=PLAN[r.b],[item,proof]=CATS[r.cat];
+const make=(c,amt,addr)=>[
+['COD Order Confirmation',`Assalam o Alaikum${c?' '+c:''}! ${r.store} par aap ka ${item} ka order (PKR ${amt}, Cash on Delivery) mil gaya hai.${addr?'\nAddress: '+addr:'\nApna mukammal address bhi bhej dein.'}\nParcel bhejne se pehle "CONFIRM" reply karein. Confirmation ke baghair order dispatch nahi hoga. Shukriya!`],
+['Price Objection Reply',`Ji bilkul samajh sakte hain! Is ${item} ki quality ke liye ${r.store} ki price fair hai, aur aap order se pehle real photos/video dekh sakte hain. JazzCash/EasyPaisa se advance payment par chhota discount bhi mil sakta hai. Kya main aap ka order book kar doon?`],
+['Seasonal / Repeat Buyer Broadcast',`${s[0]}${c?' '+c:''}! Aap pehle bhi ${r.store} se khareed chuke hain, is liye aap ke liye khaas offer: ${s[1]}. Naya ${item} collection dekhne ke liye "SHOW" reply karein. Mazeed messages nahi chahiye to "STOP" likh dein.`]];
+cur=make;shop=r.store;base=tpls=make('',r.in.aov,'');
+$('report').innerHTML=`<div class="card mb-3"><div class="card-body">
+<h2 class="h4">Your business health</h2><div class="score">${r.score}<small class="fs-4">/100</small></div>
+<span class="badge text-bg-success">${r.conf}% Verified</span> <span class="badge text-bg-warning">Season: ${season}</span>
+${r.p.map((v,i)=>`<div class="mt-3">${NAMES[i]}: <b>${Math.round(v)}</b><div class="progress" role="progressbar" aria-label="${NAMES[i]}" aria-valuenow="${Math.round(v)}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-success" style="width:${v}%"></div></div></div>`).join('')}
+</div></div>
+<div class="alert alert-danger"><b>#1 bottleneck: ${NAMES[r.b]}</b><br>Estimated monthly loss to RTO: <b>PKR ${r.loss.toLocaleString()}</b></div>
+<div class="card mb-3"><div class="card-body"><h3 class="h5">3 quick wins this week</h3><ol><li>${plan[0]}</li><li>${plan[1]}</li><li>${s[2]}</li></ol>
+<h3 class="h5">4-week smartphone-only action plan</h3><ul class="mb-0">
+<li><b>Week 1:</b> ${plan[2]}.</li><li><b>Week 2:</b> ${plan[3]}. For your ${r.cat} buyers, share ${proof}.</li>
+<li><b>Week 3:</b> ${s[3]}.</li><li><b>Week 4:</b> ${s[4]}. Then rerun this audit to check ${NAMES[r.b]}.</li></ul></div></div>
+<h3 class="h5">Roman Urdu WhatsApp templates</h3>
+<div class="row g-2 mb-3"><label class="col-md-4">Customer name<input id="cname" class="form-control"></label><label class="col-md-4">Order amount (PKR)<input id="camt" type="number" min="1" class="form-control" value="${+r.in.aov}"></label><label class="col-md-4">Delivery address<input id="caddr" class="form-control"></label></div>
+${tpls.map((t,i)=>`<div class="card mb-3"><div class="card-body"><h4 class="h6">${t[0]}</h4><div class="tpl mb-2">${esc(t[1])}</div>
+<button class="btn btn-sm btn-success" data-copy="${i}">Copy</button>
+<button class="btn btn-sm btn-outline-secondary" data-up="${i}" aria-label="Thumbs up">👍</button>
+<button class="btn btn-sm btn-outline-secondary" data-down="${i}" aria-label="Thumbs down">👎</button> <small></small></div></div>`).join('')}
+<div class="d-grid"><button class="btn btn-main btn-lg" data-bs-toggle="modal" data-bs-target="#pro">Upgrade to BazaarBoost Pro (PKR 999/month)</button></div>`;
+}
+
+$('report').oninput=()=>{
+tpls=cur($('cname').value.trim(),$('camt').value||$('aov').value,$('caddr').value.trim());
+document.querySelectorAll('#report .tpl').forEach((el,i)=>el.textContent=tpls[i][1]);
+};
+$('report').onclick=async e=>{
+const b=e.target.closest('button');if(!b)return;
+const {copy,up,down}=b.dataset,note=b.parentNode.querySelector('small');
+if(copy!==undefined){
+const text=tpls[copy][1];let ok=true;
+try{await navigator.clipboard.writeText(text)}catch(x){const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+b.textContent=ok?'Copied!':'Select the text to copy';setTimeout(()=>b.textContent='Copy',1500);
+}
+if(up!==undefined)note.textContent='Thanks for the feedback!';
+if(down!==undefined){
+const f=get('bb_flags',[]),[title,text]=base[down],name=title+' ('+shop+')';
+if(!f.some(x=>x.text===text))set('bb_flags',[...f,{id:Date.now(),name,text}]);
+note.textContent='Sent for review.';
+}};
+
+const labels=()=>{$('convL').textContent=`${$('conv').value} / 10 (${$('conv').value*10}%)`;$('rtoL').textContent=`${$('rto').value} / 10 (${$('rto').value*10}%)`;$('prepaidL').textContent=$('prepaid').value+'%'};
+$('form').oninput=labels;labels();
+$('form').onsubmit=e=>{
+e.preventDefault();
+const r=score(Object.fromEntries(IDS.map(i=>[i,$(i).value])));
+r.store=$('sname').value.trim();
+set('bb_audits',[...get('bb_audits',[]),r]);
+render(r);$('report').scrollIntoView({behavior:'smooth'});
+};
+$('start').onclick=()=>$('form').scrollIntoView({behavior:'smooth'});
+$('demo').onclick=()=>{
+['Apparel',65,2800,240,2,4,5,11,2,'No','15u','20u'].forEach((v,i)=>$(IDS[i]).value=v);
+$('sname').value='Aura Threads';labels();$('form').requestSubmit();
+};
+$('pro').addEventListener('show.bs.modal',()=>{$('store').value=$('store').value||$('sname').value.trim()});
+$('proForm').onsubmit=e=>{
+e.preventDefault();
+const u=get('bb_upgrades',[]),tid=$('tid').value.trim().toUpperCase();
+if(u.some(x=>x.tid===tid&&x.status!=='Rejected')){$('proMsg').innerHTML='<div class="alert alert-danger">This TID was already submitted.</div>';return}
+const id=Date.now();set('bb_mine',[...get('bb_mine',[]),id]);
+set('bb_upgrades',[...u,{id,store:$('store').value.trim(),method:$('method').value,tid,status:'Pending'}]);
+e.target.reset();status();$('proMsg').innerHTML='<div class="alert alert-success">Request saved. Status: Pending.</div>';
+};
+$('pro').addEventListener('hidden.bs.modal',()=>$('proMsg').innerHTML='');
+
+function status(){
+const mine=get('bb_mine',[]),u=get('bb_upgrades',[]).filter(x=>mine.includes(x.id));
+$('status').innerHTML=u.map(x=>`<div class="alert alert-${{Pending:'warning',Approved:'success',Rejected:'danger'}[x.status]}"><b>Pro request ${esc(x.tid)}: ${x.status}</b><br>${x.status==='Approved'?'Pro unlocked until '+x.until:x.status==='Rejected'?'Check your TID and submit again.':'Waiting for admin approval.'}</div>`).join('');
+}
+addEventListener('storage',status);addEventListener('pageshow',status);
+if(!get('bb_audits'))set('bb_audits',[
+['Apparel',80,3200,60,3,3,10,6,3,'Yes','18','20'],
+['Cosmetics',120,1800,15,4,2,25,6,5,'No','33','33'],
+['Jewelry',40,2200,240,2,4,5,11,1,'No','15u','20u']].map((v,n)=>({...score(Object.fromEntries(IDS.map((k,i)=>[k,v[i]]))),store:['Kurta Corner','Glow Basket','Moti Jewels'][n]+' (sample)'})));
+if(!get('bb_upgrades'))set('bb_upgrades',[
+{id:1,store:'Noor Glow Cosmetics (sample)',method:'JazzCash',tid:'JC2481907365',status:'Pending'},
+{id:2,store:'Zari Jewels Lahore (sample)',method:'EasyPaisa',tid:'EP7730519284',status:'Pending'}]);
+status();
+</script>
+</body>
+</html>
